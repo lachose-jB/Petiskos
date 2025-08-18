@@ -139,7 +139,8 @@ section{
   width: 100%;
   height: auto;
   background-color: var(--background-color);
-  padding: 60px 0;
+  padding: 0;
+  margin-bottom: 2%;
   scroll-margin-top: 112px;
   overflow: clip;
 }
@@ -193,8 +194,7 @@ section{
   color: var(--default-color);
   transition: all 0.5s;
   z-index: 997;
-  background-color: var(--background-color);
-  height: 15vh;
+  height: 30vh;
   display: flex;
   justify-content: center;
   text-align: center;
@@ -203,7 +203,7 @@ section{
 .header .topbar {
   position: relative;
   background-color: var(--background-color);
-  padding: 10px 0 0 0;
+  padding: 2% 0 0 0;
   font-size: 14px;
   transition: all 0.5s;
 }
@@ -261,19 +261,22 @@ section{
 }
 .logoTop {
   position: relative;
+  margin-top: 2%;
   padding: 1%;
-  width: 20%;
+  width: 40%;
   text-align: center;
+  z-index: 998;
 }
 
 .containtNav{
   position: relative;
-  height: 15vh !important;
+  height: 10vh !important;
 }
 /* Global Header on Scroll
 ------------------------------*/
 .scrolled .header {
-  --background-color: rgba(0, 0, 0, 0.85);
+  --background-color: rgba(0, 0, 0, 0.582);
+  height: 30vh !important;
 }
 /*--------------------------------------------------------------
 # Navigation Menu
@@ -295,12 +298,15 @@ section{
 
   .navmenu li {
     position: relative;
+    border-radius: 10px;
+    background-color: rgba(129, 129, 128, 0.404);
+    margin-left: 2%;
   }
 
   .navmenu a{
     color: var(--blanc);
     padding: 18px 15px;
-    font-size: 14px;
+    font-size: 16px;
     font-family: var(--nav-font);
     font-weight: 400;
     display: flex;
@@ -682,39 +688,19 @@ section{
 --------------------------------------------------------------*/
 .hero {
   padding: 0;
-}
-.carousel {
-  width: 100%;
+  margin: 0 0 2% 0;
   height: 100vh;
-  padding: 0;
-  margin: 0;
-  background-color: var(--noir);
 }
-.hero img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.carousel-item {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  overflow: hidden;
-}
-
 .carousel-container{
   display: flex;
   position: absolute;
-  inset: 5% 5% 5% 5%;
+  inset: -25% 5% 5% 5%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   z-index: 3;
 }
-
 .titleContainer {
   position: relative;
   width: 100%;
@@ -771,31 +757,6 @@ section{
 }
 .l2g{
   left: 2.2%;
-}
-.boutonS{
-  margin-top: 20%;
-  width: 100%;
-}
-.btnst2, .btnst {
-  padding: 1rem 2rem;
-  border-radius: 50px;
-}
-.btnst2{
-  background-color: var(--bleu);
-}
-.btnst {
-  background-color: var(--vert);
-}
-.hero .btn-get-started:hover {
-  background: var(--jaune);
-  color: var(--bleu);
-}
-
-
-.hero .carousel-control-next-icon,
-.hero .carousel-control-prev-icon {
-  background: none;
-  font-size: 2rem;
 }
 
 /*--------------------------------------------------------------
@@ -910,7 +871,6 @@ section{
     width: 20%;
   }
   .book-a-table .reservation-img {
-    min-height: 500px;
     background-size: cover;
     background-position: center;
   }
@@ -918,7 +878,10 @@ section{
     font-family: var(--heading-font);
     color: var(--jaune) !important;
   }
-  
+  .reservation-form-bg
+  {
+    top: ;
+  }
   .book-a-table .reservation-form-bg {
     background: color-mix(in srgb, var(--noir), transparent 97%);
   }
@@ -1514,7 +1477,9 @@ section{
   }
    /*===============================section commande TABLE ==========================================*/
   .reservation-img{
-    min-height: 20px !important;
+    justify-content: center;
+    align-content: center;
+    display: flex;
   }
   .logoMid{
     width: 50% !important;
