@@ -531,3 +531,123 @@
       </div>
     </footer>
     <!-- /Footer -->
+.hero {
+  padding: 0;
+  margin: 0;
+}
+.carousel {
+  width: 100%;
+  height: 100vh;
+  padding: 0;
+  margin: 0;
+  background-color: var(--noir);
+}
+.hero img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.carousel-item {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-container{
+  display: flex;
+  position: absolute;
+  inset: 5% 5% 5% 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 3;
+}
+
+.titleContainer {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.bannerh2 {
+  color: var(--blanc);
+  font-family: var(--nav-font);
+  text-transform: uppercase;
+  animation: fadeInDown 1s both;
+  letter-spacing: clamp(1px, 0.5vw, 5px); /* Espacement dynamique */
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-content: center;
+  font-size: 1.5rem; /* Taille par défaut pour les grands écrans */
+}
+
+.bannerh1 {
+  color: var(--blanc);
+  font-family: var(--heading-font);
+  animation: fadeInDown 1s both;
+  text-transform: uppercase;
+  letter-spacing: clamp(2px, 1vw, 15px); /* Espacement dynamique */
+  width: 100%;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-content: center;
+  font-size: 4rem; /* Taille par défaut pour les grands écrans */
+}
+
+.line {
+  display: inline-block;
+  position: absolute;
+  width: 107px;
+  height: 4px;
+  background-color: var(--blanc);
+  margin: 10px 20px 0 20px;
+  position: relative;
+}
+.line2 {
+  position: relative;
+  display: inline-block;
+  width: 4px;
+  height: 60px;
+  bottom: 24px;
+  background-color: var(--blanc);
+  margin: 0% 2vw 0px 0%
+}
+.l2g{
+  left: 2.2%;
+}
+.boutonS{
+  margin-top: 20%;
+  width: 100%;
+}
+.btnst2, .btnst {
+  padding: 1rem 2rem;
+  border-radius: 50px;
+}
+.btnst2{
+  background-color: var(--bleu);
+}
+.btnst {
+  background-color: var(--vert);
+}
+.hero .btn-get-started:hover {
+  background: var(--jaune);
+  color: var(--bleu);
+}
+
+
+.hero .carousel-control-next-icon,
+.hero .carousel-control-prev-icon {
+  background: none;
+  font-size: 2rem;
+}
