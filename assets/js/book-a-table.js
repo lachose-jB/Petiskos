@@ -1,5 +1,3 @@
-// assets/js/book-a-table.js
-
 document.addEventListener('DOMContentLoaded', function () {
   const form = document.querySelector('#book-a-table .php-email-form');
   const button = form.querySelector('button.aboutBtn');
@@ -27,7 +25,8 @@ document.addEventListener('DOMContentLoaded', function () {
     button.disabled = true;
 
     try {
-      const response = await fetch("http://localhost:3001/api/book-a-table", {
+      // 👉 sur Vercel, pas de localhost, juste /api/...
+      const response = await fetch("/api/book-a-table", {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, phone, date, time, people, message, website })
@@ -36,13 +35,14 @@ document.addEventListener('DOMContentLoaded', function () {
       const data = await response.json();
 
       if (data.success) {
-        showAlert('Votre réservation a bien été envoyée !', 'success');
+        showAlert('✅ Votre réservation a bien été envoyée !', 'success');
         form.reset();
       } else {
-        showAlert(data.error || "Une erreur s'est produite.", 'danger');
+        showAlert(data.error || "❌ Une erreur s'est produite.", 'danger');
       }
     } catch (error) {
-      showAlert("Impossible d'envoyer la réservation.", 'danger');
+      console.error("Erreur réseau:", error);
+      showAlert("❌ Impossible d'envoyer la réservation.", 'danger');
     } finally {
       button.disabled = false;
     }

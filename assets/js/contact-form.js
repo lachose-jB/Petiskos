@@ -2,17 +2,20 @@
 
 document.addEventListener('DOMContentLoaded', function() {
   const form = document.querySelector('.php-email-form');
+  if (!form) return; // Sécurité si le formulaire n’existe pas
+
   const submitButton = form.querySelector('button.submit');
+  if (!submitButton) return; // Sécurité si le bouton n’existe pas
 
   submitButton.addEventListener('click', function(e) {
     e.preventDefault();
     
     // Récupération des valeurs
-    const name = form.querySelector('#name').value.trim();
-    const email = form.querySelector('#email').value.trim();
-    const subject = form.querySelector('#subject').value.trim();
-    const message = form.querySelector('#message').value.trim();
-    const honeypot = form.querySelector('#website').value.trim(); // Champ anti-spam
+    const name = form.querySelector('#name')?.value.trim() || "";
+    const email = form.querySelector('#email')?.value.trim() || "";
+    const subject = form.querySelector('#subject')?.value.trim() || "";
+    const message = form.querySelector('#message')?.value.trim() || "";
+    const honeypot = form.querySelector('#website')?.value.trim() || ""; // Champ anti-spam
 
     // Validation du honeypot
     if (honeypot !== '') {
@@ -24,19 +27,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Validation des champs requis
     if (!name || !email || !subject || !message) {
-      showAlert('Veuillez remplir tous les champs obligatoires.', 'error');
+      showAlert('⚠️ Veuillez remplir tous les champs obligatoires.', 'error');
       return;
     }
 
     // Validation de l'email
     if (!validateEmail(email)) {
-      showAlert('Veuillez entrer une adresse email valide.', 'error');
+      showAlert('❌ Veuillez entrer une adresse email valide.', 'error');
       return;
     }
 
     // Protection contre les injections
-    if (detectMaliciousInput(name) || detectMaliciousInput(subject) || detectMaliciousInput(message)) {
-      showAlert('Certains caractères ne sont pas autorisés dans votre message.', 'error');
+    if ([name, subject, message].some(detectMaliciousInput)) {
+      showAlert('❌ Certains caractères ne sont pas autorisés dans votre message.', 'error');
       return;
     }
 
@@ -49,7 +52,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Fonctions utilitaires
+  // ================== Fonctions utilitaires ==================
+
   function validateEmail(email) {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
@@ -58,9 +62,8 @@ document.addEventListener('DOMContentLoaded', function() {
   function detectMaliciousInput(input) {
     const maliciousPatterns = [
       /<script\b[^>]*>/i,
-      /<\/script\b[^>]*>/i,
-      /onload\s*=/i,
-      /onerror\s*=/i,
+      /<\/script>/i,
+      /on\w+\s*=/i,         // détecte onload=, onerror=, etc.
       /javascript\s*:/i,
       /eval\s*\(/i,
       /document\./i,
@@ -85,8 +88,8 @@ document.addEventListener('DOMContentLoaded', function() {
     submitButton.disabled = true;
     submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Envoi en cours...';
 
-    // Envoi AJAX
-    fetch('http://localhost:3001/api/contact', {
+    // 👉 IMPORTANT : sur Vercel, il faut appeler directement /api/contact
+    fetch('/api/contact', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -94,23 +97,18 @@ document.addEventListener('DOMContentLoaded', function() {
       },
       body: JSON.stringify(data)
     })
-    .then(response => {
-      if (!response.ok) {
-        throw new Error('Network response was not ok');
-      }
-      return response.json();
-    })
+    .then(response => response.json())
     .then(data => {
       if (data.success) {
-        showAlert('Votre message a bien été envoyé ! Nous vous répondrons dès que possible.', 'success');
+        showAlert('✅ Votre message a bien été envoyé ! Nous vous répondrons dès que possible.', 'success');
         form.reset();
       } else {
-        showAlert(data.error || "Une erreur s'est produite lors de l'envoi.", 'error');
+        showAlert(data.error || "❌ Une erreur s'est produite lors de l'envoi.", 'error');
       }
     })
     .catch(error => {
-      console.error('Error:', error);
-      showAlert("Une erreur réseau s'est produite. Veuillez réessayer plus tard.", 'error');
+      console.error('Erreur réseau:', error);
+      showAlert("❌ Une erreur réseau s'est produite. Veuillez réessayer plus tard.", 'error');
     })
     .finally(() => {
       submitButton.disabled = false;
@@ -130,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function() {
     alertDiv.setAttribute('role', 'alert');
 
     // Insérer avant le bouton submit
-    const buttonContainer = form.querySelector('.text-center');
+    const buttonContainer = form.querySelector('.text-center') || submitButton.parentElement;
     form.insertBefore(alertDiv, buttonContainer);
 
     // Supprimer après 5 secondes
