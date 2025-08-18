@@ -275,8 +275,8 @@ section{
 /* Global Header on Scroll
 ------------------------------*/
 .scrolled .header {
-  --background-color: rgba(0, 0, 0, 0.582);
-  height: 30vh !important;
+  background: rgba(0, 0, 0, 0.733);
+  height: 26vh !important;
 }
 /*--------------------------------------------------------------
 # Navigation Menu
@@ -758,6 +758,26 @@ section{
 .l2g{
   left: 2.2%;
 }
+
+.boutonS{
+  margin-top: 5%;
+  width: 100%;
+}
+.btnst2, .btnst {
+  padding: 1rem 2rem;
+  border-radius: 50px;
+}
+.btnst2{
+  background-color: var(--bleu);
+}
+.btnst {
+  background-color: var(--vert);
+}
+.hero .btn-get-started:hover {
+  background: var(--jaune);
+  color: var(--bleu);
+}
+
 
 /*--------------------------------------------------------------
 # About Section
